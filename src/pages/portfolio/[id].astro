@@ -10,7 +10,7 @@ const { id } = Astro.params;
 export const getStaticPaths = (() => {
   return projectItems.map((project) => ({
     params: {
-      id: project.id,
+      id: String(project.id),
     },
   }));
 }) satisfies GetStaticPaths;

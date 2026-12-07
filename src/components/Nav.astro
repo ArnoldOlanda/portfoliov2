@@ -35,7 +35,6 @@ import { menuItems } from "../data/menuItems";
   const currentPath = window.location.href;
 
   navLinks.forEach((link) => {
-    console.log(link.href, currentPath);
     const linkPath = link.href;
     if (linkPath === currentPath) {
       link.classList.add("active");

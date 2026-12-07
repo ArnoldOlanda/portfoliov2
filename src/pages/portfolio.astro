@@ -2,19 +2,34 @@
 import ProjectItem from "../components/ProjectItem.astro";
 import { projectItems } from "../data/projectItems";
 import Layout from "../layouts/Layout.astro";
+
+const featuredId = 7;
+const ordered = [
+  ...projectItems.filter((item) => item.id === featuredId),
+  ...projectItems.filter((item) => item.id !== featuredId),
+];
 ---
 
-<Layout title="Portfolio :)">
-  <div class="relative flex min-h-screen flex-col items-center pb-20">
-    <div class="mb-16 mt-32 flex h-[10%] w-[60%] justify-center">
-      <h4 class="text-6xl font-extrabold">
-        MI <span class="text-blue-400">PORTAFOLIO</span>
-      </h4>
-    </div>
-    <div class="z-[20] grid w-[75%] grid-cols-1 gap-6 md:grid-cols-3">
+<Layout title="Portafolio | Arnold Olanda">
+  <div
+    class="relative flex min-h-dvh flex-col items-center pb-20 pl-4 pr-20 md:px-4"
+  >
+    <h1
+      class="mb-12 mt-24 text-center text-4xl font-extrabold md:mt-32 md:text-6xl"
+    >
+      MI <span class="text-blue-400">PORTAFOLIO</span>
+    </h1>
+    <div class="z-[20] grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
       {
-        projectItems.map((item) => (
-          <ProjectItem id={item.id} title={item.title} img={item.img.src} />
+        ordered.map((item) => (
+          <ProjectItem
+            id={item.id}
+            title={item.title}
+            img={item.img.src}
+            description={item.description}
+            tags={item.tecnologies}
+            featured={item.id === featuredId}
+          />
         ))
       }
     </div>

@@ -3,28 +3,68 @@ interface Props {
   id: number;
   title: string;
   img: string;
+  description: string;
+  tags: { name: string; bgClass: string }[];
+  featured?: boolean;
 }
 
-const { id, img, title } = Astro.props;
+const { id, img, title, description, tags, featured = false } = Astro.props;
+const visibleTags = tags.slice(0, featured ? 6 : 4);
 ---
 
 <a
-  class="relative z-30 cursor-pointer overflow-hidden rounded-lg"
   href={`/portfolio/${id}`}
+  class:list={[
+    "project-card group relative z-30 flex overflow-hidden rounded-2xl border border-white/10 bg-gray-900/70 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+    featured ? "flex-col md:col-span-2 md:flex-row" : "flex-col",
+  ]}
 >
-  <div
-    class="relative z-10 flex h-[100%] w-[100%] transition-transform duration-300 hover:scale-[1.04]"
-  >
-    <div
-      class="absolute flex h-[100%] w-[100%] items-center justify-center bg-gray-900 opacity-0 transition-all duration-500 hover:opacity-80"
-    >
-      <span class="text-xl font-extrabold">{title}</span>
-    </div>
+  <div class:list={["overflow-hidden bg-gray-800", featured ? "md:w-3/5" : ""]}>
     <img
       transition:name={`image${id}`}
-      class="h-[100%] w-[100%] object-cover transition-transform duration-500 hover:scale-[1.05]"
+      class:list={[
+        "w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]",
+        featured ? "aspect-[16/10] md:aspect-auto md:h-full" : "aspect-[16/10]",
+      ]}
       src={img}
       alt={title}
+      loading={featured ? "eager" : "lazy"}
     />
+  </div>
+  <div
+    class:list={[
+      "flex flex-1 flex-col gap-3 p-6",
+      featured ? "md:w-2/5 md:justify-center md:p-8" : "",
+    ]}
+  >
+    {
+      featured && (
+        <span class="w-fit rounded-full bg-blue-400 px-3 py-1 text-sm font-bold text-gray-950">
+          Proyecto destacado
+        </span>
+      )
+    }
+    <h2 class:list={["font-bold", featured ? "text-3xl" : "text-xl"]}>
+      {title}
+    </h2>
+    <p
+      class:list={[
+        "text-gray-300",
+        featured ? "line-clamp-6" : "line-clamp-3 text-sm",
+      ]}
+    >
+      {description}
+    </p>
+    <ul class="mt-auto flex flex-wrap gap-2 pt-2">
+      {
+        visibleTags.map((tag) => (
+          <li
+            class={`rounded-full border border-white/20 px-3 py-1 text-xs text-white ${tag.bgClass}`}
+          >
+            {tag.name}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </a>

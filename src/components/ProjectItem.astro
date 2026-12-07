@@ -24,7 +24,9 @@ const visibleTags = tags.slice(0, featured ? 6 : 4);
       transition:name={`image${id}`}
       class:list={[
         "w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]",
-        featured ? "aspect-[16/10] md:aspect-auto md:h-full" : "aspect-[16/10]",
+        featured
+          ? "aspect-[1600/860] md:aspect-auto md:h-full"
+          : "aspect-[16/10]",
       ]}
       src={img}
       alt={title}

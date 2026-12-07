@@ -4,8 +4,7 @@ import todoApp from "/src/assets/todo-app.png";
 import paymentsApp from "/src/assets/payments-app.png";
 import notesApp from "/src/assets/notes-app-vue-nest.png";
 import librarySystem from "/src/assets/library-system.png";
-// TODO: replace the placeholder with a real quiz-app.png screenshot
-import quizApp from "/src/assets/youtube-redesign.png";
+import quizApp from "/src/assets/quiz-app.png";
 
 export const projectItems = [
   {

@@ -1,86 +1,137 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import portrait from "../assets/about.jpg";
+
+const cvUrl =
+  "https://drive.google.com/file/d/1YxsFRl9ngMNnqXYPID1M9XNweiXYzIBm/view?usp=sharing";
+
+const focus = [
+  {
+    title: "Productos completos, de punta a punta",
+    text: "Diseño y construyo la API en NestJS, la app móvil con Expo y el panel web en React. Payments App y Quiz App son ejemplos propios de ese ciclo completo.",
+  },
+  {
+    title: "IA aplicada a productos reales",
+    text: "En Quiz App integré modelos de lenguaje para generar preguntas de opción múltiple a partir de un tema, una cantidad y una dificultad.",
+  },
+  {
+    title: "Sistemas de negocio",
+    text: "He desarrollado sistemas de créditos y cobranza, gestión de librerías y punto de venta, donde importan los datos, los roles y los reportes.",
+  },
+];
+
+const facts = [
+  { label: "Estudios", value: "Ingeniería de Sistemas" },
+  { label: "Experiencia", value: "4 años como desarrollador" },
+  { label: "Ubicación", value: "Perú" },
+];
 ---
 
-<Layout title="About me :)">
-  <div class="flex min-h-screen w-full flex-col items-center pb-20">
-    <div
-      class="z-10 mb-12 mt-24 flex w-full justify-center px-4 md:mb-16 md:mt-32 md:w-[60%]"
-    >
-      <h4 class="text-6xl font-extrabold">
+<Layout title="Sobre mí | Arnold Olanda">
+  <div
+    class="relative min-h-dvh px-5 pb-24 pt-24 md:pl-[23vw] md:pr-28 md:pt-28"
+  >
+    <div class="z-[20] mx-auto max-w-3xl md:mx-0">
+      <h1
+        class="about-enter text-4xl font-extrabold md:text-6xl"
+        style="--i: 0"
+      >
         SOBRE <span class="text-blue-400">MÍ</span>
-      </h4>
-    </div>
-    <div
-      class="z-10 flex w-[90%] flex-col md:w-[60%] md:flex-row md:justify-between"
-    >
-      <div class="mb-10 w-full md:mb-0 md:w-[50%]">
-        <h5 class="text-2xl font-bold">INFORMACIÓN PERSONAL</h5>
-        <div>
-          <dl
-            class="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-lg sm:grid-cols-2"
-          >
-            <div>
-              <dt class="text-sm text-gray-400">Nombre</dt>
-              <dd class="font-bold">Arnold Olanda</dd>
-            </div>
-            <div>
-              <dt class="text-sm text-gray-400">Ubicación</dt>
-              <dd class="font-bold">Perú</dd>
-            </div>
-            <div class="sm:col-span-2">
-              <dt class="text-sm text-gray-400">Estudios</dt>
-              <dd class="font-bold">Ingeniería de Sistemas</dd>
-            </div>
-            <div class="sm:col-span-2">
-              <dt class="text-sm text-gray-400">Email</dt>
-              <dd class="break-words font-bold">olanda188@gmail.com</dd>
-            </div>
-          </dl>
-        </div>
+      </h1>
+
+      <div
+        class="about-enter mt-8 overflow-hidden rounded-3xl bg-gray-800"
+        style="--i: 1"
+      >
+        <img
+          src={portrait.src}
+          width={portrait.width}
+          height={portrait.height}
+          alt="Arnold Olanda mirando por la ventana de un teleférico sobre la ciudad"
+          class="aspect-[16/9] w-full object-cover"
+          fetchpriority="high"
+        />
       </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-2">
-        <div class="h-[160px] w-[265px] border border-gray-700 p-8">
-          <span class="text-5xl font-bold text-blue-400">4+</span>
-          <div class="flex gap-2">
-            <div class="mt-2 h-[1px] w-[30px] rounded-full bg-gray-400"></div>
-            <div class="flex flex-col">
-              <span>AÑOS DE</span>
-              <span>EXPERIENCIA</span>
+
+      <p
+        class="about-enter mt-10 text-2xl leading-snug text-gray-100 md:text-3xl"
+        style="--i: 2"
+      >
+        Soy ingeniero de sistemas y desarrollador fullstack. Me gusta resolver
+        problemas reales con software que se pueda usar, mantener y crecer.
+      </p>
+
+      <ul class="about-enter mt-12 flex flex-col" style="--i: 3">
+        {
+          focus.map((item) => (
+            <li class="border-t border-white/10 py-6 first:border-t-0 first:pt-0">
+              <h2 class="text-xl font-bold">{item.title}</h2>
+              <p class="mt-2 max-w-[65ch] text-gray-300">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <dl
+        class="about-enter mt-6 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3"
+        style="--i: 4"
+      >
+        {
+          facts.map((fact) => (
+            <div>
+              <dt class="text-sm text-gray-400">{fact.label}</dt>
+              <dd class="mt-1 text-lg font-bold">{fact.value}</dd>
             </div>
-          </div>
-        </div>
-        <div class="h-[160px] w-[265px] border border-gray-700 p-8">
-          <span class="text-5xl font-bold text-blue-400">8+</span>
-          <div class="flex gap-2">
-            <div class="mt-2 h-[1px] w-[30px] rounded-full bg-gray-400"></div>
-            <div class="flex flex-col">
-              <span>SITIOS</span>
-              <span>DESARROLLADOS</span>
-            </div>
-          </div>
-        </div>
-        <div class="h-[160px] w-[265px] border border-gray-700 p-8">
-          <span class="text-5xl font-bold text-blue-400">10+</span>
-          <div class="flex gap-2">
-            <div class="mt-2 h-[1px] w-[30px] rounded-full bg-gray-400"></div>
-            <div class="flex flex-col">
-              <span>TECNOLOGÍAS</span>
-              <span>DOMINADAS</span>
-            </div>
-          </div>
-        </div>
-        <div class="h-[160px] w-[265px] border border-gray-700 p-8">
-          <span class="text-5xl font-bold text-blue-400">50+</span>
-          <div class="flex gap-2">
-            <div class="mt-2 h-[1px] w-[30px] rounded-full bg-gray-400"></div>
-            <div class="flex flex-col">
-              <span>REPOS EN</span>
-              <span>GITHUB</span>
-            </div>
-          </div>
-        </div>
+          ))
+        }
+      </dl>
+
+      <div class="about-enter mt-10 flex flex-wrap gap-4" style="--i: 5">
+        <a
+          href="/portfolio"
+          class="flex h-12 items-center justify-center rounded-full bg-blue-400 px-8 font-bold text-gray-950 transition-colors hover:bg-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Ver proyectos
+        </a>
+        <a
+          href={cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex h-12 items-center justify-center rounded-full border border-blue-400 px-8 transition-colors hover:bg-blue-400 hover:text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Ver currículum
+        </a>
+        <a
+          href="/contact"
+          class="flex h-12 items-center justify-center rounded-full px-4 text-gray-300 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Contacto
+        </a>
       </div>
     </div>
   </div>
 </Layout>
+
+<style>
+  .about-enter {
+    animation: about-enter 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  @keyframes about-enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-enter {
+      animation: none;
+    }
+  }
+</style>

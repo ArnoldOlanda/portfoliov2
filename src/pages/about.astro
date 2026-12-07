@@ -4,7 +4,9 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout title="About me :)">
   <div class="flex min-h-screen w-full flex-col items-center pb-20">
-    <div class="z-10 mb-16 mt-32 flex h-[10%] w-[60%] justify-center">
+    <div
+      class="z-10 mb-12 mt-24 flex w-full justify-center px-4 md:mb-16 md:mt-32 md:w-[60%]"
+    >
       <h4 class="text-6xl font-extrabold">
         SOBRE <span class="text-blue-400">MÍ</span>
       </h4>
@@ -12,23 +14,29 @@ import Layout from "../layouts/Layout.astro";
     <div
       class="z-10 flex w-[90%] flex-col md:w-[60%] md:flex-row md:justify-between"
     >
-      <div class="w-[50%]">
+      <div class="mb-10 w-full md:mb-0 md:w-[50%]">
         <h5 class="text-2xl font-bold">INFORMACIÓN PERSONAL</h5>
         <div>
-          <table class="w-full text-xl">
-            <tr>
-              <td class="py-3">Nombre: <b>Arnold</b></td>
-              <td class="py-3">Email: <b>olanda188@gmail.com</b></td>
-            </tr>
-            <tr>
-              <td class="py-3">Apellido: <b>Olanda</b></td>
-              <td class="py-3">Nacionalidad: <b>Peruano</b></td>
-            </tr>
-            <tr>
-              <td class="py-3">Edad: <b>28 años</b></td>
-              <td class="py-3">Celular: <b>+51 960 135 245</b></td>
-            </tr>
-          </table>
+          <dl
+            class="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 text-lg sm:grid-cols-2"
+          >
+            <div>
+              <dt class="text-sm text-gray-400">Nombre</dt>
+              <dd class="font-bold">Arnold Olanda</dd>
+            </div>
+            <div>
+              <dt class="text-sm text-gray-400">Ubicación</dt>
+              <dd class="font-bold">Perú</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-sm text-gray-400">Estudios</dt>
+              <dd class="font-bold">Ingeniería de Sistemas</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="text-sm text-gray-400">Email</dt>
+              <dd class="break-words font-bold">olanda188@gmail.com</dd>
+            </div>
+          </dl>
         </div>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-2">

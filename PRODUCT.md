@@ -29,7 +29,8 @@ Visited mostly on desktop by recruiters, and on phones when opened from a messag
 - Stack: Astro 4, Tailwind 3, TypeScript, pnpm; View Transitions are in use.
 - Site language is Spanish, in neutral Spanish (no Rioplatense voseo).
 - Public contact data is limited to email, GitHub and LinkedIn. Phone number, age and nationality must not be shown.
-- Open decisions: LinkedIn profile URL; screenshot for Quiz App (`quiz-app.png`, a placeholder is in use); the Quiz App GitHub repository is not published yet.
+- Public profiles: GitHub https://github.com/arnoldOlanda and LinkedIn https://www.linkedin.com/in/arnold-olanda.
+- Open decisions: the Quiz App GitHub repository is not published yet.
 
 ## Brand Commitments
 

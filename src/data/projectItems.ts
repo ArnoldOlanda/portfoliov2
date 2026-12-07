@@ -112,7 +112,7 @@ export const projectItems = [
     title: "Quiz App",
     img: quizApp,
     description:
-      "Aplicación móvil de quizzes donde la IA genera las preguntas por vos: indicás un tema, la cantidad (hasta 20) y la dificultad, y el backend consulta modelos de lenguaje (DeepSeek y MiniMax, intercambiables) para devolver preguntas de opción múltiple con su respuesta correcta, listas para revisar y guardar en tu banco. Con ellas podés organizar partidas en vivo con código de sala, ranking final y respuestas sincronizadas con Socket.IO, o practicar en solitario y revisar estadísticas e historial. Construida con Expo, TanStack Query y Zustand en el cliente, y NestJS con TypeORM y PostgreSQL en el servidor.",
+      "Aplicación móvil de quizzes donde la IA genera las preguntas por el usuario: este indica un tema, la cantidad (hasta 20) y la dificultad, y el backend consulta modelos de lenguaje (DeepSeek y MiniMax, intercambiables) para devolver preguntas de opción múltiple con su respuesta correcta, listas para revisar y guardar en su banco de preguntas. Con ellas se pueden organizar partidas en vivo con código de sala, ranking final y respuestas sincronizadas con Socket.IO, o practicar en solitario y revisar estadísticas e historial. Construida con Expo, TanStack Query y Zustand en el cliente, y NestJS con TypeORM y PostgreSQL en el servidor.",
     tecnologies: [
       { name: "IA Generativa", bgClass: "bg-fuchsia-600/50" },
       { name: "React Native", bgClass: "bg-blue-400/50" },

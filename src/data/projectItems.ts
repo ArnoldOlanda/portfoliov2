@@ -112,8 +112,9 @@ export const projectItems = [
     title: "Quiz App",
     img: quizApp,
     description:
-      "Aplicación móvil para crear, jugar y practicar quizzes. Un anfitrión elige un quiz y comparte un código de sala; los jugadores se unen, responden preguntas con tiempo en sincronía gracias a Socket.IO y ven el ranking final. También permite practicar en solitario, crear y editar bancos de preguntas, y consultar estadísticas e historial de partidas. La app usa Expo con expo-router, TanStack Query y Zustand; el backend en NestJS con TypeORM y PostgreSQL protege el acceso con JWT y Google OAuth.",
+      "Aplicación móvil de quizzes donde la IA genera las preguntas por vos: indicás un tema, la cantidad (hasta 20) y la dificultad, y el backend consulta modelos de lenguaje (DeepSeek y MiniMax, intercambiables) para devolver preguntas de opción múltiple con su respuesta correcta, listas para revisar y guardar en tu banco. Con ellas podés organizar partidas en vivo con código de sala, ranking final y respuestas sincronizadas con Socket.IO, o practicar en solitario y revisar estadísticas e historial. Construida con Expo, TanStack Query y Zustand en el cliente, y NestJS con TypeORM y PostgreSQL en el servidor.",
     tecnologies: [
+      { name: "IA Generativa", bgClass: "bg-fuchsia-600/50" },
       { name: "React Native", bgClass: "bg-blue-400/50" },
       { name: "Expo", bgClass: "bg-slate-800/50" },
       { name: "Tanstack Query", bgClass: "bg-red-500/50" },

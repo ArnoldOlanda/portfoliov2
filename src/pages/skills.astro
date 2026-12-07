@@ -22,62 +22,81 @@ import mongodb from "../assets/skills/mongodb.svg";
 import mysql from "../assets/skills/mysql.svg";
 import postgresql from "../assets/skills/postgresql.svg";
 import socketio from "../assets/skills/socketio.svg";
+import firebase from "../assets/skills/firebase.svg";
 
-const skills = [
-  { name: "Git", img: git, category: "Tools" },
-  { name: "HTML", img: html, category: "Frontend" },
-  { name: "CSS", img: css, category: "Frontend" },
-  { name: "JavaScript", img: javascript, category: "Frontend" },
-  { name: "TypeScript", img: typescript, category: "Frontend" },
-  { name: "React", img: react, category: "Frontend" },
-  { name: "React Native", img: reactNative, category: "Mobile" },
-  { name: "Vue.js", img: vue, category: "Frontend" },
-  { name: "Tailwind CSS", img: tailwind, category: "Frontend" },
-  { name: "Node.js", img: node, category: "Backend" },
-  { name: "Java", img: java, category: "Backend" },
-  { name: "Express.js", img: expressjs, category: "Backend" },
-  { name: "NestJS", img: nest, category: "Backend" },
-  { name: "Laravel", img: laravel, category: "Backend" },
-  { name: "SpringBoot", img: springBoot, category: "Backend" },
-  { name: "GraphQL", img: graphql, category: "Backend" },
-  { name: "MongoDB", img: mongodb, category: "Database" },
-  { name: "MySQL", img: mysql, category: "Database" },
-  { name: "PostgreSQL", img: postgresql, category: "Database" },
-  { name: "Socket.IO", img: socketio, category: "Backend" },
+const groups = [
+  {
+    title: "Frontend y móvil",
+    items: [
+      { name: "HTML", img: html },
+      { name: "CSS", img: css },
+      { name: "JavaScript", img: javascript },
+      { name: "TypeScript", img: typescript },
+      { name: "React", img: react },
+      { name: "React Native", img: reactNative },
+      { name: "Vue.js", img: vue },
+      { name: "Tailwind CSS", img: tailwind },
+    ],
+  },
+  {
+    title: "Backend",
+    items: [
+      { name: "Node.js", img: node },
+      { name: "NestJS", img: nest },
+      { name: "Express.js", img: expressjs },
+      { name: "GraphQL", img: graphql },
+      { name: "Socket.IO", img: socketio },
+      { name: "Java", img: java },
+      { name: "SpringBoot", img: springBoot },
+      { name: "Laravel", img: laravel },
+      { name: "Firebase", img: firebase },
+    ],
+  },
+  {
+    title: "Bases de datos",
+    items: [
+      { name: "PostgreSQL", img: postgresql },
+      { name: "MySQL", img: mysql },
+      { name: "MongoDB", img: mongodb },
+    ],
+  },
+  {
+    title: "Herramientas",
+    items: [{ name: "Git", img: git }],
+  },
 ];
 ---
 
-<Layout title="Habilidades :)">
-  <div class="relative flex min-h-screen flex-col items-center pb-20">
-    <div class="mb-16 mt-32 flex h-[10%] w-[60%] justify-center">
-      <h4 class="text-6xl font-extrabold">
-        MIS <span class="text-blue-400">HABILIDADES</span>
-      </h4>
-    </div>
-    <div class="z-[20] mb-20 w-[90%] md:w-[75%]">
-      <div
-        class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8 lg:grid-cols-4 xl:grid-cols-5"
-      >
-        {
-          skills.map((skill) => (
-            <div class="group relative flex flex-col items-center justify-center gap-4 rounded-2xl border border-gray-700 bg-gray-800 p-8 transition-all duration-300 hover:scale-105 hover:border-blue-400 hover:bg-gray-700">
-              <div class="flex h-14 w-14 items-center justify-center md:h-20 md:w-20">
-                <img
-                  src={skill.img.src}
-                  alt={skill.name}
-                  class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
-                />
-              </div>
-              <h5 class="text-center text-lg font-semibold transition-colors group-hover:text-blue-400">
-                {skill.name}
-              </h5>
-              <span class="text-xs text-gray-400 group-hover:text-gray-300">
-                {skill.category}
-              </span>
-            </div>
-          ))
-        }
-      </div>
+<Layout title="Habilidades | Arnold Olanda">
+  <div class="relative flex min-h-dvh flex-col items-center px-4 pb-20">
+    <h1
+      class="mb-10 mt-24 text-center text-4xl font-extrabold md:mb-14 md:mt-32 md:text-6xl"
+    >
+      MIS <span class="text-blue-400">HABILIDADES</span>
+    </h1>
+    <div class="z-[20] flex w-full max-w-5xl flex-col gap-10">
+      {
+        groups.map((group) => (
+          <section>
+            <h2 class="mb-4 text-xl font-bold text-white">{group.title}</h2>
+            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {group.items.map((skill) => (
+                <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-gray-900/70 px-3 py-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 p-1.5">
+                    <img
+                      src={skill.img.src}
+                      alt=""
+                      class="h-full w-full object-contain"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="font-semibold">{skill.name}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
   </div>
 </Layout>

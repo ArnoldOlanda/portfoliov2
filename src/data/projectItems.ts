@@ -4,6 +4,8 @@ import todoApp from "/src/assets/todo-app.png";
 import paymentsApp from "/src/assets/payments-app.png";
 import notesApp from "/src/assets/notes-app-vue-nest.png";
 import librarySystem from "/src/assets/library-system.png";
+// TODO: replace the placeholder with a real quiz-app.png screenshot
+import quizApp from "/src/assets/youtube-redesign.png";
 
 export const projectItems = [
   {
@@ -57,14 +59,15 @@ export const projectItems = [
     title: "Payments App",
     img: paymentsApp,
     description:
-      "Aplicación móvil de pagos desarrollada con ReactJs, React Native y Expo para un desarrollo ágil multiplataforma, utilizando TypeScript en toda la stack. El backend en NestJS proporciona una arquitectura modular y escalable con inyección de dependencias, conectado a PostgreSQL para transacciones seguras. Zustand gestiona el estado de forma ligera y eficiente. Incluye gestion de creditos, manejo de pagos con fechas de vencimiento y lista de clientes divididos por zonas. La aplicacion cuenta con un panel administrativo web para la gestion de usuarios y reportes financieros.",
+      "Sistema de gestión de créditos y cobranza con app móvil, panel web y API. La app móvil, desarrollada con React Native y Expo, y el panel web con ReactJs y Material UI comparten TypeScript y Zustand para el estado. El backend en NestJS con TypeORM y PostgreSQL maneja autenticación con JWT, clientes, zonas, cuentas, pagos y reportes, además de impresión y envío de correos para la operación diaria.",
     tecnologies: [
       { name: "React Native", bgClass: "bg-blue-400/50" },
-      { name: "Reactjs", bgClass: "bg-blue-500/50" },
       { name: "Expo", bgClass: "bg-slate-800/50" },
+      { name: "Reactjs", bgClass: "bg-blue-500/50" },
+      { name: "Material UI", bgClass: "bg-sky-600/50" },
       { name: "Nestjs", bgClass: "bg-red-600/50" },
+      { name: "TypeORM", bgClass: "bg-orange-600/50" },
       { name: "TypeScript", bgClass: "bg-blue-600/50" },
-      { name: "Redis", bgClass: "bg-red-700/50" },
       { name: "Zustand", bgClass: "bg-amber-600/50" },
       { name: "PostgreSQL", bgClass: "bg-blue-700/50" },
     ],
@@ -103,5 +106,24 @@ export const projectItems = [
       { name: "PostgreSQL", bgClass: "bg-blue-700/50" },
     ],
     url: "https://github.com/ArnoldOlanda/library-system-api",
+  },
+  {
+    id: 7,
+    title: "Quiz App",
+    img: quizApp,
+    description:
+      "Aplicación móvil para crear, jugar y practicar quizzes. Un anfitrión elige un quiz y comparte un código de sala; los jugadores se unen, responden preguntas con tiempo en sincronía gracias a Socket.IO y ven el ranking final. También permite practicar en solitario, crear y editar bancos de preguntas, y consultar estadísticas e historial de partidas. La app usa Expo con expo-router, TanStack Query y Zustand; el backend en NestJS con TypeORM y PostgreSQL protege el acceso con JWT y Google OAuth.",
+    tecnologies: [
+      { name: "React Native", bgClass: "bg-blue-400/50" },
+      { name: "Expo", bgClass: "bg-slate-800/50" },
+      { name: "Tanstack Query", bgClass: "bg-red-500/50" },
+      { name: "Zustand", bgClass: "bg-amber-600/50" },
+      { name: "Nestjs", bgClass: "bg-red-600/50" },
+      { name: "Socket.IO", bgClass: "bg-black/50" },
+      { name: "TypeORM", bgClass: "bg-orange-600/50" },
+      { name: "PostgreSQL", bgClass: "bg-blue-700/50" },
+      { name: "TypeScript", bgClass: "bg-blue-600/50" },
+    ],
+    url: "https://github.com/ArnoldOlanda/quiz-app",
   },
 ];

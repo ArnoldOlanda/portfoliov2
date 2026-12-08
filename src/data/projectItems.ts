@@ -1,6 +1,6 @@
 import peliculasApp from "/src/assets/peliculas-app.png";
 import repetsApp from "/src/assets/repets-app.png";
-import todoApp from "/src/assets/todo-app.png";
+import authApp from "/src/assets/auth-app.png";
 import paymentsApp from "/src/assets/payments-app.png";
 import notesApp from "/src/assets/notes-app-vue-nest.png";
 import librarySystem from "/src/assets/library-system.png";
@@ -40,18 +40,18 @@ export const projectItems = [
   },
   {
     id: 3,
-    title: "Todo Mobile App",
-    img: todoApp,
+    title: "Auth RBAC API",
+    img: authApp,
     description:
-      "Aplicación móvil de gestión de tareas desarrollada con React Native CLI y TypeScript, implementando Redux Toolkit para un manejo eficiente del estado global. El backend en Express se comunica con PostgreSQL para persistencia de datos, permitiendo sincronización entre dispositivos.",
+      "API REST de autenticación y autorización construida con ASP.NET Core (.NET 10), Entity Framework Core y SQL Server. Implementa JWT de corta duración con refresh token rotativo de un solo uso, guardado como hash y con detección de reutilización que revoca todas las sesiones del usuario. La autorización se basa en permisos agrupados en roles, administrables por API sin desplegar, con catálogo definido en el código y sincronizado al arrancar. Incluye rate limiting en registro y login, caché de permisos y middlewares propios para errores y tiempos de respuesta.",
     tecnologies: [
-      { name: "React Native CLI", bgClass: "bg-blue-400/50" },
-      { name: "Express", bgClass: "bg-gray-700/50" },
-      { name: "Typescript", bgClass: "bg-blue-600/50" },
-      { name: "Redux Toolkit", bgClass: "bg-purple-600/50" },
-      { name: "PostgreSQL", bgClass: "bg-blue-700/50" },
+      { name: "ASP.NET Core", bgClass: "bg-purple-600/50" },
+      { name: ".NET 10", bgClass: "bg-violet-700/50" },
+      { name: "Entity Framework Core", bgClass: "bg-indigo-600/50" },
+      { name: "SQL Server", bgClass: "bg-red-800/50" },
+      { name: "JWT", bgClass: "bg-pink-600/50" },
     ],
-    url: "https://github.com/ArnoldOlanda/todoAppTs-front",
+    url: "https://github.com/ArnoldOlanda/DotNetAuthRABC",
   },
   {
     id: 4,
